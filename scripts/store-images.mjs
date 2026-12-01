@@ -1,6 +1,6 @@
 // Makes the store images from the end-to-end screenshots (run `npm run e2e`
-// first): four 1280 × 800 screenshots and the 440 × 280 small promo tile, in
-// store/images/. Each is an HTML page rendered by Chromium, so the text is
+// first): four 1280 × 800 screenshots, the 440 × 280 small and 1400 × 560
+// marquee promo tiles, and the 300 × 300 logo Edge asks for, in store/images/. Each is an HTML page rendered by Chromium, so the text is
 // real text in the report's own palette and fonts.
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -53,15 +53,25 @@ const screens = {
     <div class="brand" style="font-size:26px;color:#fff">${bare.replace('fill="#F11653"', 'fill="#ffffff"')}ng-checkup</div>
     <p style="color:#fbe4ee;font-size:18px">Which Angular a site runs, and whether it is in trouble</p>
   </div>`, 440, 280),
+  'promo-marquee.png': page(`<div style="height:100%;display:flex;align-items:center;gap:64px;padding:0 80px;background:linear-gradient(135deg,#F11653,#8B2FB8);color:#fff">
+    <div style="flex:1;display:flex;flex-direction:column;gap:22px">
+      <div class="brand" style="font-size:34px;color:#fff;gap:16px">${bare.replace('fill="#F11653"', 'fill="#ffffff"').replace(/width="\d+" height="\d+"/, 'width="52" height="52"')}ng-checkup</div>
+      <h1 style="color:#fff;font-size:44px;max-width:620px">Which Angular a site runs, and whether it is in trouble</h1>
+      <p style="color:#fbe4ee;font-size:20px;max-width:600px">Version and support, development builds, zone.js, hydration and script weight. One click, nothing sent anywhere.</p>
+    </div>
+    <img class="frame" src="${image('legacy.example.test-popup.png')}" width="300" height="500" style="box-shadow:0 18px 48px rgba(20,10,30,.35)">
+  </div>`, 1400, 560),
+  'logo-300.png': page(`<style>body { background: transparent; }</style><div style="height:100%;display:flex;align-items:center;justify-content:center;background:transparent">${mark.replace(/width="\d+" height="\d+"/, 'width="300" height="300"')}</div>`, 300, 300),
 };
+const sizes = { 'promo-small.png': { width: 440, height: 280 }, 'promo-marquee.png': { width: 1400, height: 560 }, 'logo-300.png': { width: 300, height: 300 } };
 
 const browser = await chromium.launch({ executablePath: chromiumPath() });
 try {
   for (const [name, html] of Object.entries(screens)) {
-    const size = name === 'promo-small.png' ? { width: 440, height: 280 } : { width: 1280, height: 800 };
+    const size = sizes[name] ?? { width: 1280, height: 800 };
     const tab = await browser.newPage({ viewport: size, deviceScaleFactor: 1 });
     await tab.setContent(html, { waitUntil: 'load' });
-    await tab.screenshot({ path: resolve(out, name) });
+    await tab.screenshot({ path: resolve(out, name), omitBackground: name === 'logo-300.png' });
     await tab.close();
   }
 } finally {

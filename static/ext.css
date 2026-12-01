@@ -9,7 +9,7 @@
   --ov-radius: 10px;
   --ov-radius-sm: 6px;
   /* The mark is the brand: it keeps its colours in every theme. */
-  --x-brand: #3b5bdb;
+  --x-brand: #F11653;
   --x-on-brand: #ffffff;
 }
 :root, [data-theme="light"] {
@@ -144,14 +144,9 @@
 .icon-btn svg, .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .kbd { display: inline-block; padding: 0 5px; font: 600 11px/18px var(--ov-mono); border: 1px solid var(--ov-border-strong); border-bottom-width: 2px; border-radius: 4px; }
 
-/* The mark: a scale ring with a tick, the report's score and good glyph in one. */
+/* The mark: the ng-checkup path knocked out of the gradient tile, as in the store icon. */
 .mark { display: block; flex: none; }
-.mark .m-bg { fill: var(--x-brand); }
-.mark .m-ring { fill: none; stroke: var(--x-on-brand); stroke-opacity: .35; }
-.mark .m-arc { fill: none; stroke: var(--x-on-brand); stroke-linecap: round; }
-.mark .m-tick { fill: none; stroke: var(--x-on-brand); stroke-linecap: round; stroke-linejoin: round; }
-.mark .m-ring, .mark .m-arc, .mark .m-tick { stroke-width: 2.6px; }
-.mark .m-arc { stroke-dasharray: 38 57; transform: rotate(-90deg); transform-origin: 16px 16px; }
+.mark .m-path { fill: var(--x-on-brand); }
 .x a.btn { color: var(--ov-text); text-decoration: none; }
 .x a.btn-primary { color: var(--ov-on-accent); }
 .x a.icon-btn { color: var(--ov-muted); }

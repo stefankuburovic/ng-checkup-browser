@@ -32,15 +32,23 @@ function svg(tag: string, attrs: Record<string, string>, ...children: SVGElement
   return element;
 }
 
-/** The mark: the report's scale ring with the good glyph's tick. */
+/**
+ * The mark: the ng-checkup path knocked out of the gradient tile, the same as
+ * the store icon. The gradient id is per size, so the popup and the report tab
+ * never share one.
+ */
 export function mark(size: number): SVGElement {
+  const id = `m-tile-${size}`;
   return svg(
     'svg',
     { class: 'mark', width: String(size), height: String(size), viewBox: '0 0 32 32', 'aria-hidden': 'true' },
-    svg('rect', { class: 'm-bg', width: '32', height: '32', rx: '8' }),
-    svg('circle', { class: 'm-ring', cx: '16', cy: '16', r: '9' }),
-    svg('circle', { class: 'm-arc', cx: '16', cy: '16', r: '9' }),
-    svg('path', { class: 'm-tick', d: 'M12 16.4l2.9 2.9 5.4-5.8' }),
+    svg(
+      'defs',
+      {},
+      svg('linearGradient', { id, x1: '0', y1: '0', x2: '32', y2: '32', gradientUnits: 'userSpaceOnUse' }, svg('stop', { offset: '0', 'stop-color': '#F11653' }), svg('stop', { offset: '1', 'stop-color': '#8B2FB8' })),
+    ),
+    svg('rect', { width: '32', height: '32', rx: '6.5', fill: `url(#${id})` }),
+    svg('path', { class: 'm-path', d: 'M5 32 L25 9 L59 32 L25 55 Z', transform: 'translate(6.75 6.75) scale(.2890625)' }),
   );
 }
 
