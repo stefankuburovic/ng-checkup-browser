@@ -2,7 +2,7 @@
   "name": "ng-checkup-browser",
   "displayName": "ng-checkup",
   "description": "Which Angular a site runs, and whether it is in trouble: version and support, development builds, server rendering and hydration, script weight.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "license": "MIT",
   "author": "Stefan Kuburovic",

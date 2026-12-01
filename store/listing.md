@@ -2,6 +2,10 @@
 
 Everything the Chrome Web Store and Edge Add-ons ask for, ready to paste, in the order the dashboards ask. Images are in `store/images/`, made by `npm run store:images` from the end-to-end screenshots (`npm run e2e` first).
 
+## Update an existing version
+
+The extension is live as https://chromewebstore.google.com/detail/ng-checkup/lkhkfilggifmaojbchomekpphldfobfj. For a new version: raise `version` in `package.json`, `npm run zip`, then in the Developer Dashboard open the item → Package → Upload new package, update the Store listing tab if anything changed (icon, images, description), and Submit for review. The version must be higher than the published one.
+
 ## Package
 
 `npm run zip` → `ng-checkup-browser-<version>.zip`. Upload this file, not the folder. The version in the zip comes from `package.json`.
