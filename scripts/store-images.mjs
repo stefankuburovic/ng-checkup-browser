@@ -12,6 +12,7 @@ const need = ['legacy.example.test-popup.png', 'shop.example.test-popup.png', 'l
 for (const file of need) if (!existsSync(resolve(shots, file))) throw new Error(`Missing ${file}: run npm run e2e first.`);
 const image = (file) => `data:image/png;base64,${readFileSync(resolve(shots, file)).toString('base64')}`;
 const mark = readFileSync('design/mark.svg', 'utf8');
+const bare = readFileSync('design/mark-bare.svg', 'utf8');
 const out = resolve('store/images');
 mkdirSync(out, { recursive: true });
 
@@ -48,9 +49,9 @@ const screens = {
     <figure style="display:flex;flex-direction:column;gap:12px;align-items:center"><img class="frame" src="${image('legacy.example.test-popup-dark.png')}" width="360" height="600"><p>Follows the dark theme</p></figure>
     <figure style="display:flex;flex-direction:column;gap:12px;align-items:center"><img class="frame" src="${image('news.example.test-popup.png')}" width="360" height="600"><p>Says so when it is not Angular</p></figure>
   </div>`),
-  'promo-small.png': page(`<div style="height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:0 32px;background:#3b5bdb;color:#fff">
-    <div class="brand" style="font-size:26px;color:#fff">${mark.replace('fill="#3b5bdb"', 'fill="#ffffff" fill-opacity="0.16"')}ng-checkup</div>
-    <p style="color:#e8edfd;font-size:18px">Which Angular a site runs, and whether it is in trouble</p>
+  'promo-small.png': page(`<div style="height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:0 32px;background:linear-gradient(135deg,#F11653,#8B2FB8);color:#fff">
+    <div class="brand" style="font-size:26px;color:#fff">${bare.replace('fill="#F11653"', 'fill="#ffffff"')}ng-checkup</div>
+    <p style="color:#fbe4ee;font-size:18px">Which Angular a site runs, and whether it is in trouble</p>
   </div>`, 440, 280),
 };
 

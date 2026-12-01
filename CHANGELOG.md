@@ -4,6 +4,7 @@
 
 First version, for Chrome and other Chromium browsers (Edge, Brave, Opera, Vivaldi).
 
+- **Icons**: the ng-checkup mark on its gradient tile for the store (128), the bare mark on transparency for the toolbar (16, 32, 48).
 - **Popup on click**: which Angular or AngularJS the page runs and whether it is in trouble, as a shape and a word: version and support window, development build in production, zone.js or zoneless, client or server rendering with hydration, initial JavaScript. Findings worst first, each with its explanation.
 - **Same rules as `ng-checkup url`**: versions, AngularJS, other frameworks and zone.js come from `ng-checkup-cli/site` (ng-checkup-cli 2.3.1), so the extension and the CLI cannot disagree. A test keeps the latest Angular major equal to the CLI's.
 - **Only a running page shows**: `window.ng` (a development build), `ng-server-context` and `ngh` (server rendering, hydration), `ngSkipHydration`, and script sizes from resource timing, initial and loaded later.
