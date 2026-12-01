@@ -1,6 +1,6 @@
 # Store listing
 
-Everything the Chrome Web Store and Edge Add-ons ask for, ready to paste, in the order the dashboards ask. Images are in `store/images/`, made by `npm run store:images` from the end-to-end screenshots (`npm run e2e` first).
+Everything the Chrome Web Store asks for, ready to paste, in the order the dashboard asks. Images are in `store/images/`, made by `npm run store:images` from the end-to-end screenshots (`npm run e2e` first).
 
 ## Update an existing version
 
@@ -136,23 +136,3 @@ To keep the result of the last check for that tab in chrome.storage.session, so 
 ```
 No login or setup needed. Open any website built with Angular, for example https://angular.dev, and click the ng-checkup icon (or press Alt+Shift+K). The popup shows the Angular version and the findings; "Full report" opens the report tab with every script and its size. On a site without Angular, for example https://example.com, the popup says no Angular was found.
 ```
-
-## Edge Add-ons (Microsoft Partner Center)
-
-Free, no fee. Create new extension → upload the same zip.
-
-- **Display name**: ng-checkup
-- **Short description**: the Summary above.
-- **Description**: the Description above (Edge needs at least 250 characters; it has about 2 700).
-- **Category**: Developer tools
-- **Privacy policy**: Yes, the same URL.
-- **Website**: https://github.com/stefankuburovic/ng-checkup-browser
-- **Support contact**: https://github.com/stefankuburovic/ng-checkup-browser/issues
-- **Search terms** (at most 7):
-  `Angular`, `AngularJS`, `Angular version`, `web developer tools`, `framework detector`, `hydration`, `zoneless`
-- **Logo** (300 × 300): `store/images/logo-300.png`
-- **Small promotional tile** (440 × 280): `store/images/promo-small.png`
-- **Large promotional tile** (1400 × 560): `store/images/promo-marquee.png`
-- **Screenshots**: the same four, 1280 × 800.
-- **Availability**: Public, all markets.
-- **Notes for certification**: the Test instructions above.

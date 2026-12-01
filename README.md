@@ -4,7 +4,9 @@ Which Angular a site runs, and whether it is in trouble. Click the icon on any p
 
 It is [`ng-checkup url`](https://github.com/stefankuburovic/ng-checkup#check-a-live-site) in the browser, with the same rules, plus what only a running page shows. For the 15 areas of the code itself (standalone components, signals, type safety, tests, the upgrade plan), run the CLI in the repository: `npx ng-checkup-cli --plan`.
 
-## Install while it is not in the store
+## Install
+
+From the [Chrome Web Store](https://chromewebstore.google.com/detail/ng-checkup/lkhkfilggifmaojbchomekpphldfobfj), or from source:
 
 ```sh
 npm install
@@ -49,10 +51,9 @@ The rules come from the CLI through `ng-checkup-cli/site` (ng-checkup-cli 2.3.1 
 
 1. `npm run e2e`, then `npm run store:images`: fresh screenshots and the store images in `store/images/`.
 2. `npm run zip`: the production build as `ng-checkup-browser-<version>.zip`.
-3. Chrome Web Store Developer Dashboard (one-time registration fee) → New item → upload the zip, then fill the listing, privacy and distribution tabs from [store/listing.md](store/listing.md) → Submit for review.
-4. Microsoft Partner Center, Edge Add-ons (free): the same zip and texts.
+3. Chrome Web Store Developer Dashboard → the ng-checkup item → Package → Upload new package, update the listing from [store/listing.md](store/listing.md) if anything changed → Submit for review. The version in `package.json` must be higher than the published one.
 
-Review usually takes a few days. A later version is the same zip with a higher `version` in `package.json`.
+Review usually takes a few days. The extension is published in the Chrome Web Store only.
 
 ## How it is built
 

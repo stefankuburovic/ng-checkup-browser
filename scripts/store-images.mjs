@@ -1,6 +1,6 @@
 // Makes the store images from the end-to-end screenshots (run `npm run e2e`
-// first): four 1280 × 800 screenshots, the 440 × 280 small and 1400 × 560
-// marquee promo tiles, and the 300 × 300 logo Edge asks for, in store/images/. Each is an HTML page rendered by Chromium, so the text is
+// first): four 1280 × 800 screenshots and the 440 × 280 small and 1400 × 560
+// marquee promo tiles, in store/images/. Each is an HTML page rendered by Chromium, so the text is
 // real text in the report's own palette and fonts.
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -61,9 +61,8 @@ const screens = {
     </div>
     <img class="frame" src="${image('legacy.example.test-popup.png')}" width="300" height="500" style="box-shadow:0 18px 48px rgba(20,10,30,.35)">
   </div>`, 1400, 560),
-  'logo-300.png': page(`<style>body { background: transparent; }</style><div style="height:100%;display:flex;align-items:center;justify-content:center;background:transparent">${mark.replace(/width="\d+" height="\d+"/, 'width="300" height="300"')}</div>`, 300, 300),
 };
-const sizes = { 'promo-small.png': { width: 440, height: 280 }, 'promo-marquee.png': { width: 1400, height: 560 }, 'logo-300.png': { width: 300, height: 300 } };
+const sizes = { 'promo-small.png': { width: 440, height: 280 }, 'promo-marquee.png': { width: 1400, height: 560 } };
 
 const browser = await chromium.launch({ executablePath: chromiumPath() });
 try {
@@ -71,7 +70,7 @@ try {
     const size = sizes[name] ?? { width: 1280, height: 800 };
     const tab = await browser.newPage({ viewport: size, deviceScaleFactor: 1 });
     await tab.setContent(html, { waitUntil: 'load' });
-    await tab.screenshot({ path: resolve(out, name), omitBackground: name === 'logo-300.png' });
+    await tab.screenshot({ path: resolve(out, name) });
     await tab.close();
   }
 } finally {
